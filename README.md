@@ -66,6 +66,10 @@ $$
 
 在 [GaryLucky 的 GitHub 主页](https://github.com/GaryLucky) 调整公开置顶仓库，项目区会按相同顺序展示名称、描述、主要语言和链接。未填写描述时显示仓库路径。没有置顶时显示空状态。只同步公开仓库，不同步 Gist 或私有项目。
 
-构建时 Node.js 用 Cheerio 解析 GitHub 主页，将快照写入 dist/projects.json。首次部署后，每次 main 更新都会构建，另在每小时第 17 分钟尝试同步。定时检查发现快照未变时跳过发布。需要立即刷新时可以在 GitHub Actions 手动运行 Publish Markdown blog。本地预览运行 npm run build 再刷新即可。
+首页使用旁路缓存。浏览器先读 `localStorage` 中的 `gary:pins:v1`，5 分钟内直接复用。未命中或已过期时，由 `js/projects.js` 通过 [Jina Reader](https://github.com/jina-ai/reader) 读取公开的置顶区，允许上游缓存 60 秒。访客的浏览器会连接 r.jina.ai，请求不带登录凭证和来源页面网址。页面可见时到期自动检查，后台标签页恢复可见后再检查。点击「刷新置顶」会跳过本地缓存，并要求服务重新读取。只有成功解析的数据才会写回当前浏览器，不会修改仓库或其他访客的缓存。
 
-GitHub 页面结构变化或网络故障可能让同步失败。定时任务此时会报错并保留原站，普通构建会尝试沿用上次快照。迁移至其他账号时需同步更改 scripts/pins.js、页面链接和工作流的快照地址。公开仓库连续 60 天无活动时 GitHub 可能停用定时任务，可在 Actions 重新启用。详见 [GitHub 定时事件说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
+首次打开时，页面会先尝试显示站内快照。遇到网络故障、限流或解析失败时，保留上次成功的结果或使用站内快照，一分钟后重试。浏览器禁用存储时仍会在当前页面内复用结果。
+
+构建时 Node.js 用 Cheerio 解析 GitHub 主页，将快照写入 dist/projects.json。首次部署后，每次 main 更新都会构建，另在每小时第 17 分钟尝试同步。定时检查发现快照未变时跳过发布。需要更新站内快照时可以在 GitHub Actions 手动运行 Publish Markdown blog。本地预览运行 npm run build 再刷新即可。
+
+GitHub 页面结构变化或网络故障可能让同步失败。定时任务此时会报错并保留原站，普通构建会尝试沿用上次快照。迁移至其他账号时需同步更改 js/projects.js 中的主页地址和缓存键、scripts/pins.js、页面链接和工作流的快照地址。公开仓库连续 60 天无活动时 GitHub 可能停用定时任务，可在 Actions 重新启用。详见 [GitHub 定时事件说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。

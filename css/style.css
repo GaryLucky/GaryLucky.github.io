@@ -41,7 +41,7 @@ footer{margin:40px var(--edge) 0;border-top:1px solid var(--line);padding:24px 0
 #topics button{padding:7px 16px;border-radius:99px;font-size:15px;font-weight:550}
 #topics [aria-pressed=true]{background:#1258afd6;color:white;box-shadow:0 4px 12px #287ce731}
 .filters label,.filters select{height:40px;padding:0 13px;background:var(--control);border:1px solid var(--rim);border-radius:12px;font-size:14px;gap:9px}
-.filters label,.filters select,.contacts :is(button,a),.home .section-title a{backdrop-filter:blur(7px)}
+.filters label,.filters select,.contacts :is(button,a),.home .section-title :is(a,button){backdrop-filter:blur(7px)}
 .filters input::placeholder{color:var(--dim)}
 .filters option{color:var(--ink);background:var(--paper)}
 .filters label:focus-within{outline:2px solid var(--accent)}
@@ -196,14 +196,22 @@ header nav [aria-current]::after{content:"";position:absolute;bottom:-8px;left:2
 .home #projects .section-title{margin-top:40px}
 .section-title h2 small{font:650 12px system-ui;letter-spacing:.18em;color:var(--accent);margin-top:6px}
 .section-title h2::after{content:"";height:1px;width:clamp(34px,6vw,115px);background:linear-gradient(90deg,#348ddd94,transparent)}
-.home .section-title a{border-radius:24px;padding:6px 15px;background:var(--glass);border:1px solid var(--rim)}
-.home .section-title a:hover{text-decoration:none;border-color:var(--accent)}
+.home .section-title :is(a,button){border-radius:24px;padding:6px 15px;background:var(--glass);border:1px solid var(--rim)}
+.home .section-title :is(a,button):hover{text-decoration:none;border-color:var(--accent)}
 #notes li a,.project-grid a{
   background:var(--glass);border-color:var(--rim);backdrop-filter:blur(5px);
   box-shadow:0 6px 22px #13559a12;
 }
 #notes li a:hover,.project-grid a:hover{border-color:#6ab8ff;box-shadow:0 14px 32px #0a427523}
 #notes li small{justify-self:start;border-radius:8px;padding:4px 9px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:550}
+.project-actions{display:flex;align-items:center;gap:8px}
+.project-actions button{font-size:14px;color:var(--accent);font-weight:550;min-width:6.4em}
+#refresh-projects:disabled{cursor:progress;opacity:.75}
+#project-status{font-size:14px;color:var(--dim)}
+@media(max-width:420px){
+  #projects .section-title{gap:6px}
+  #projects .project-actions :is(a,button){font-size:12px;padding:6px 9px}
+}
 .project-grid .icon{width:36px;height:36px;padding:8px;background:var(--soft);border-radius:11px}
 .project-grid span{font-size:20px;justify-self:end}
 .project-grid p{min-height:1.7em}
@@ -235,7 +243,7 @@ body:not(.home)::before{
   .contacts :is(a,button){padding:7px 8px;gap:5px}
   .section-title h2::after{display:none}
   .section-title h2 small{font-size:10px;letter-spacing:.1em}
-  .home .section-title a{font-size:13px;padding:5px 10px}
+  .home .section-title :is(a,button){font-size:13px;padding:5px 10px}
   .panorama{background-size:100% 100%,100% 100%,auto 100%;background-position:center}
   #notes.library{padding:0 var(--edge);margin:0;background:transparent;border:none;border-radius:0}
 }
