@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="moon"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol viewBox="0 0 24 24" id="archive"><path d="M3 4h18v5H3zM5 9v11h14V9m-9 4h4"/></symbol>
+<symbol viewBox="0 0 24 24" id="search"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="mysql"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></symbol>
+<symbol viewBox="0 0 24 24" id="redis"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="ml"><circle cx="12" cy="12" r="1" fill="currentColor"/><ellipse cx="12" cy="12" rx="4" ry="11" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="4" ry="11" transform="rotate(-45 12 12)"/></symbol>
+<symbol viewBox="0 0 24 24" id="toc"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></symbol>
+<symbol viewBox="0 0 24 24" id="mail"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="copy"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol viewBox="0 0 24 24" id="repo"><path d="M5 19V4a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0 0 4h12v-4M9 6h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="code"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></symbol>
+<symbol viewBox="0 0 24 24" id="window"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.1m3 0h.1"/></symbol>
+</svg>

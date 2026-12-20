@@ -1,0 +1,58 @@
+name: Publish Markdown blog
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - id: check
+        run: |
+          publish=true
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]] &&
+             curl -fsSL --max-time 15 https://garylucky.github.io/projects.json -o "$RUNNER_TEMP/previous.json" &&
+             cmp -s "$RUNNER_TEMP/previous.json" dist/projects.json; then
+            publish=false
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.check.outputs.publish == 'true'
+        with:
+          path: dist
+  deploy:
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

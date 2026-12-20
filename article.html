@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../css/star.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · Gary</title>
+<meta name="description" content="{{description}}">
+<link rel="stylesheet" href="../../vendor/katex.min.css">
+<link rel="stylesheet" href="../../vendor/highlight.css">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/markdown.css">
+<script defer src="../../js/theme.js"></script>
+<script defer src="../../js/article.js"></script>
+</head>
+<body class="reader">
+<header><a class="logo" href="../../">Gary<span>.</span></a>
+<nav><a href="../../#about">自我介绍</a><a href="../../notes/" aria-current="page">笔记</a><a href="../../#projects">项目经历</a><a href="../../archives/">归档</a><a class="github" href="https://github.com/GaryLucky">GitHub ↗</a><button id="theme" aria-label="切换明暗主题"><svg class="icon moon" aria-hidden="true"><use href="../../css/icons.svg#moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="../../css/icons.svg#sun"/></svg></button></nav></header>
+<main class="reading" data-post="{{post}}">
+<button id="toc-toggle" aria-controls="sidebar" aria-expanded="false" hidden><svg class="icon toc" aria-hidden="true"><use href="../../css/icons.svg#toc"/></svg> 目录</button>
+<aside id="sidebar" hidden>
+<div class="toc-label"><svg class="icon toc" aria-hidden="true"><use href="../../css/icons.svg#toc"/></svg> 文章目录 <button id="toc-close" aria-label="关闭目录">×</button></div>
+<nav aria-label="文章目录" id="toc"></nav>
+</aside>
+<div id="veil" hidden></div>
+<div class="paper">
+<p class="meta" id="date"></p>
+<h1>{{title}}</h1>
+
+<article aria-busy="true">
+<div class="loader" role="status"><div class="orbit" aria-hidden="true"></div>正在加载正文…
+<div class="lines" aria-hidden="true"></div></div>
+</article>
+<p class="meta" id="credit"></p>
+<footer>© Gary Byd <a href="#top">回到顶部 ↑</a></footer>
+</div></main>
+</body></html>

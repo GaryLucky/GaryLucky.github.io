@@ -1,80 +1,76 @@
-(function (window, document) {
-  function register($toc) {
-    const currentInView = new Set();
-    const headingToMenu = new Map();
-    const $menus = Array.from($toc.querySelectorAll('.menu-list > li > a'));
+export function setupToc(article) {
+  const headings = [...article.querySelectorAll('h1,h2,h3,h4,h5,h6')];
+  if (!headings.length) return;
+  const sidebar = document.querySelector('#sidebar');
+  const toggle = document.querySelector('#toc-toggle');
+  const close = document.querySelector('#toc-close');
+  const veil = document.querySelector('#veil');
+  const toc = document.querySelector('#toc');
+  const narrow = matchMedia('(max-width: 760px)');
+  const level = Math.min(...headings.map(h=>Number(h.tagName[1])));
+  const links = headings.map(h=>{
+    const base = h.textContent.trim().replace(/\s+/g,'-') || 'section';
+    let id = base;
+    for (let i=2;document.getElementById(id);i++) id = base+'-'+i;
+    h.id = id;
+    const link = document.createElement('a');
+    link.href = '#'+encodeURIComponent(id);
+    link.textContent = h.textContent;
+    link.style.setProperty('--level',Number(h.tagName[1])-level);
+    toc.append(link);
+    return link;
+  });
+  sidebar.hidden = toggle.hidden = false;
+  const paper = document.querySelector('.paper');
+  const header = document.querySelector('header');
+  function drawer(open) {
+    sidebar.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',open);
+    veil.hidden = !open;
+    document.body.classList.toggle('drawer-open',open);
+    header.inert = paper.inert = open;
+    sidebar.inert = narrow.matches && !open;
+    if (open) close.focus();
+    else if (narrow.matches) toggle.focus({preventScroll:true});
+  }
+  sidebar.inert = narrow.matches;
+  toggle.onclick = ()=>drawer(veil.hidden);
+  close.onclick = veil.onclick = ()=>drawer(false);
+  toc.addEventListener('click',event=>{
+    if (!veil.hidden && event.target.closest('a')) drawer(false);
+  });
+  narrow.addEventListener('change',()=>drawer(false));
+  document.addEventListener('keydown',event=>{
+    if (event.key==='Escape' && !veil.hidden) drawer(false);
+  });
 
-    for (const $menu of $menus) {
-      const elementId = $menu.getAttribute('href').trim().slice(1);
-      const $heading = document.getElementById(elementId);
-      if ($heading) {
-        headingToMenu.set($heading, $menu);
-      }
-    }
-
-    const $headings = Array.from(headingToMenu.keys());
-
-    const callback = (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          currentInView.add(entry.target);
-        } else {
-          currentInView.delete(entry.target);
-        }
-      }
-      let $heading;
-      if (currentInView.size) {
-        // heading is the first in-view heading
-        $heading = [...currentInView].sort(($el1, $el2) => $el1.offsetTop - $el2.offsetTop)[0];
-      } else if ($headings.length) {
-        // heading is the closest heading above the viewport top
-        $heading = $headings
-          .filter(($heading) => $heading.offsetTop < window.scrollY)
-          .sort(($el1, $el2) => $el2.offsetTop - $el1.offsetTop)[0];
-      }
-      if ($heading && headingToMenu.has($heading)) {
-        $menus.forEach(($menu) => $menu.classList.remove('is-active'));
-
-        const $menu = headingToMenu.get($heading);
-        $menu.classList.add('is-active');
-        let $menuList = $menu.parentElement.parentElement;
-        while (
-          $menuList.classList.contains('menu-list') &&
-          $menuList.parentElement.tagName.toLowerCase() === 'li'
-        ) {
-          $menuList.parentElement.children[0].classList.add('is-active');
-          $menuList = $menuList.parentElement.parentElement;
-        }
-      }
-    };
-    const observer = new IntersectionObserver(callback, { threshold: 0 });
-
-    for (const $heading of $headings) {
-      observer.observe($heading);
-      // smooth scroll to the heading
-      if (headingToMenu.has($heading)) {
-        const $menu = headingToMenu.get($heading);
-        $menu.setAttribute('data-href', $menu.getAttribute('href'));
-        $menu.setAttribute('href', 'javascript:;');
-        $menu.addEventListener('click', () => {
-          if (typeof $heading.scrollIntoView === 'function') {
-            $heading.scrollIntoView({ behavior: 'smooth' });
-          }
-          const anchor = $menu.getAttribute('data-href');
-          if (history.pushState) {
-            history.pushState(null, null, anchor);
-          } else {
-            location.hash = anchor;
-          }
-        });
-        $heading.style.scrollMargin = '1em';
-      }
+  let current;
+  function update() {
+    const top = header.offsetHeight+40;
+    const bottom = scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+    const index = bottom ? links.length-1 : headings.findLastIndex(h=>h.getBoundingClientRect().top<=top);
+    const next = links[Math.max(0,index)];
+    if (current===next) return;
+    current?.removeAttribute('aria-current');
+    next.setAttribute('aria-current','location');
+    current = next;
+    const y = current.offsetTop-toc.scrollTop;
+    if (y<0 || y+current.offsetHeight>toc.clientHeight) {
+      toc.scrollTop = current.offsetTop-toc.clientHeight/2;
     }
   }
-
-  if (typeof window.IntersectionObserver === 'undefined') {
-    return;
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  const hash = location.hash.slice(1);
+  const target = links.findIndex(link=>link.hash.slice(1)===hash);
+  if (target>=0) {
+    const jump = ()=>headings[target].scrollIntoView();
+    jump();
+    // Images above a deep link can change the target's final position.
+    const start = scrollY;
+    Promise.allSettled([...article.querySelectorAll('img')].map(img=>img.decode())).then(()=>{
+      if (scrollY===start && location.hash.slice(1)===hash) jump();
+    });
   }
-
-  document.querySelectorAll('#toc').forEach(register);
-})(window, document);
+  update();
+}

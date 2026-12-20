@@ -1,388 +1,49 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="theme-color" content="#ffffff"><title>GaryHome</title><link rel="manifest" href="/manifest.json"><meta name="application-name" content="GaryHome"><meta name="msapplication-TileImage" content="/images/favicon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GaryHome"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="Gary的技术博客，分享Web开发、云原生与工具链实践"><meta property="og:type" content="website"><meta property="og:title" content="GaryHome"><meta property="og:url" content="https://garybyd.github.io/"><meta property="og:site_name" content="GaryHome"><meta property="og:description" content="Gary的技术博客，分享Web开发、云原生与工具链实践"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://garybyd.github.io/img/og_image.png"><meta property="article:author" content="Gary Byd"><meta property="article:tag" content="前端开发"><meta property="article:tag" content="云原生"><meta property="article:tag" content="DevOps"><meta property="article:tag" content="技术博客"><meta property="twitter:card" content="summary"><meta property="twitter:image:src" content="https://garybyd.github.io/img/og_image.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://garybyd.github.io"},"headline":"GaryHome","image":["https://garybyd.github.io/img/og_image.png"],"author":{"@type":"Person","name":"Gary Byd"},"publisher":{"@type":"Organization","name":"GaryHome","logo":{"@type":"ImageObject","url":"https://garybyd.github.io/images/logo.svg"}},"description":"Gary的技术博客，分享Web开发、云原生与工具链实践"}</script><link rel="alternate" href="/atom.xml" title="GaryHome" type="application/atom+xml"><link rel="icon" href="/images/favicon.svg"><link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css"><link data-pjax rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/styles/atom-one-dark.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;600&amp;family=Source+Code+Pro"><link data-pjax rel="stylesheet" href="/css/default.css"><!--!--><!-- hexo injector head_end start --><script>
-  (function () {
-      function switchTab() {
-          if (!location.hash) {
-            return;
-          }
-
-          const id = '#' + CSS.escape(location.hash.substring(1));
-          const $tabMenu = document.querySelector(`.tabs a[href="${id}"]`);
-          if (!$tabMenu) {
-            return;
-          }
-
-          const $tabMenuContainer = $tabMenu.parentElement.parentElement;
-          Array.from($tabMenuContainer.children).forEach($menu => $menu.classList.remove('is-active'));
-          Array.from($tabMenuContainer.querySelectorAll('a'))
-              .map($menu => document.getElementById($menu.getAttribute("href").substring(1)))
-              .forEach($content => $content.classList.add('is-hidden'));
-
-          if ($tabMenu) {
-              $tabMenu.parentElement.classList.add('is-active');
-          }
-          const $activeTab = document.querySelector(id);
-          if ($activeTab) {
-              $activeTab.classList.remove('is-hidden');
-          }
-      }
-      switchTab();
-      window.addEventListener('hashchange', switchTab, false);
-  })();
-  </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head><body class="is-3-column"><nav class="navbar navbar-main"><div class="container navbar-container"><div class="navbar-brand justify-content-center"><a class="navbar-item navbar-logo" href="/"><img src="/images/logo.svg" alt="GaryHome" height="28"></a></div><div class="navbar-menu"><div class="navbar-start"><a class="navbar-item is-active" href="/">Home</a><a class="navbar-item" href="/archives">Archives</a><a class="navbar-item" href="/categories">Categories</a><a class="navbar-item" href="/tags">Tags</a><a class="navbar-item" href="/about">About</a></div><div class="navbar-end"><a class="navbar-item" target="_blank" rel="noopener" title="GitHub仓库" href="https://github.com/GaryByd/Gary.github.io"><i class="fab fa-github"></i></a><a class="navbar-item search" title="搜索" href="javascript:;"><i class="fas fa-search"></i></a></div></div></div></nav><section class="section"><div class="container"><div class="columns"><div class="column order-2 column-main is-8-tablet is-8-desktop is-6-widescreen"><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2026-01-04T07:58:14.000Z" title="1/4/2026, 3:58:14 PM">2026-01-04</time>发表</span><span class="level-item"><time dateTime="2026-01-06T06:18:29.989Z" title="1/6/2026, 2:18:29 PM">2026-01-06</time>更新</span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/posts/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">机器学习笔记</a></p><div class="content"><h1>特征预处理</h1>
-<p>特征预处理分为标准化和归一化</p></div><a class="article-more button is-small is-size-7" href="/posts/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/#more">阅读更多</a></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2025-08-18T13:53:33.000Z" title="8/18/2025, 9:53:33 PM">2025-08-18</time>发表</span><span class="level-item"><time dateTime="2026-01-06T06:21:16.189Z" title="1/6/2026, 2:21:16 PM">2026-01-06</time>更新</span><span class="level-item"><a class="link-muted" href="/categories/mysql%E6%95%99%E7%A8%8B/">mysql教程</a></span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/posts/Mysql%E6%A0%B8%E5%BF%83%E6%A1%86%E6%9E%B6%E7%9F%A5%E8%AF%86/">Mysql核心框架</a></p><div class="content"><h1>Mysql核心框架</h1>
-<p>本文旨在梳理和理解 MySQL 的一些核心知识点，并结合常见面试题进行思考和总结。这些内容主要来源于我的个人学习与理解。</p></div><a class="article-more button is-small is-size-7" href="/posts/Mysql%E6%A0%B8%E5%BF%83%E6%A1%86%E6%9E%B6%E7%9F%A5%E8%AF%86/#more">阅读更多</a></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2025-05-18T05:01:07.000Z" title="5/18/2025, 1:01:07 PM">2025-05-18</time>发表</span><span class="level-item"><time dateTime="2025-05-18T05:26:36.790Z" title="5/18/2025, 1:26:36 PM">2025-05-18</time>更新</span><span class="level-item"><a class="link-muted" href="/categories/redis%E7%9A%84%E9%97%AE%E9%A2%98%E6%96%B9%E6%A1%88/">redis的问题方案</a></span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/posts/redis%E6%8C%81%E4%B9%85%E5%8C%96/">redis持久化和数据淘汰方案</a></p><div class="content"><h1><span id="redis持久化方案">Redis持久化方案</span></h1>
-<h2><span id="rdb">RDB</span></h2>
-<p>RDB全称Redis Database Backup file（Redis数据备份文件），也被叫做Redis数据快照。简单来说就是把内存中的所有数据都记录到磁盘中。当Redis实例故障重启后，从磁盘读取快照文件，恢复数据</p>
-<img src="/posts/redis%E6%8C%81%E4%B9%85%E5%8C%96/image-20250518130322881.png" class title="image-20250518130322881">
-<p>Redis内部有触发RDB的机制，可以在redis.conf文件中找到，格式如下：</p>
-<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-comment"># 900秒内，如果至少有1个key被修改，则执行bgsave </span><br>save 900 1  <br>save 300 10  <br>save 60 10000 <br></code></pre></td></tr></table></figure>
-<h3><span id="rdb的执行原理">RDB的执行原理</span></h3>
-<p>bgsave开始时会fork主进程得到子进程，子进程共享主进程的内存数据。完成fork后读取内存数据并写入 RDB 文件。fork采用的是copy-on-write技术：</p>
-<p>当主进程执行读操作时，访问共享内存；</p>
-<p>当主进程执行写操作时，则会拷贝一份数据，执行写操作。</p>
-<img src="/posts/redis%E6%8C%81%E4%B9%85%E5%8C%96/image-20250518130416755.png" class title="image-20250518130416755">
-<table>
-<thead>
-<tr>
-<th>优点</th>
-<th>解释</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>✨ 内存效率高</td>
-<td>只在写操作时拷贝数据，不会整块复制，大大节省内存</td>
-</tr>
-<tr>
-<td>✨ 服务不中断</td>
-<td>主进程正常服务，RDB 快照异步生成</td>
-</tr>
-<tr>
-<td>✨ 快照性能好</td>
-<td>子进程写磁盘，避免与主线程争资源</td>
-</tr>
-<tr>
-<td>✨ 快照数据一致</td>
-<td>基于 fork 时刻的数据，具有一致性视图</td>
-</tr>
-</tbody>
-</table>
-<p><strong>如果直接用save命令会阻塞Redis主线程，性能不太好</strong></p>
-<h2><span id="aof">AOF</span></h2>
-<p>AOF全称为Append Only File（追加文件）。Redis处理的每一个写命令都会记录在AOF文件，可以看做是命令日志文件。</p>
-<img src="/posts/redis%E6%8C%81%E4%B9%85%E5%8C%96/image-20250518130555078.png" class title="image-20250518130555078">
-<p>AOF文件会记录指令</p>
-<h3><span id="aof的配置">AOF的配置</span></h3>
-<p>AOF默认是关闭的，需要修改redis.conf配置文件来开启AOF：</p>
-<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-comment"># 是否开启AOF功能，默认是no</span><br>appendonly yes<br><span class="hljs-comment"># AOF文件的名称</span><br>appendfilename &quot;appendonly.aof&quot;<br></code></pre></td></tr></table></figure>
-<p>AOF的命令记录的频率也可以通过redis.conf文件来配：</p>
-<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-comment"># 表示每执行一次写命令，立即记录到AOF文件</span><br>appendfsync always <br><span class="hljs-comment"># 写命令执行完先放入AOF缓冲区，然后表示每隔1秒将缓冲区数据写到AOF文件，是默认方案</span><br>appendfsync everysec <br><span class="hljs-comment"># 写命令执行完先放入AOF缓冲区，由操作系统决定何时将缓冲区内容写回磁盘</span><br>appendfsync no<br></code></pre></td></tr></table></figure>
-<table>
-<thead>
-<tr>
-<th><strong>配置项</strong></th>
-<th><strong>刷盘时机</strong></th>
-<th><strong>优点</strong></th>
-<th><strong>缺点</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Always</td>
-<td>同步刷盘</td>
-<td>可靠性高，几乎不丢数据</td>
-<td>性能影响大</td>
-</tr>
-<tr>
-<td>everysec</td>
-<td>每秒刷盘</td>
-<td>性能适中</td>
-<td>最多丢失1秒数据</td>
-</tr>
-<tr>
-<td>no</td>
-<td>操作系统控制</td>
-<td>性能最好</td>
-<td>可靠性较差，可能丢失大量数据</td>
-</tr>
-</tbody>
-</table>
-<p>因为是记录命令，AOF文件会比RDB文件大的多。而且AOF会记录对同一个key的多次写操作，但只有最后一次写操作才有意义。通过执行bgrewriteaof命令，可以让AOF文件执行重写功能，用最少的命令达到相同效果。(并且文件会进行压缩乱码)</p>
-<p>Redis也会在触发阈值时自动去重写AOF文件。阈值也可以在redis.conf中配置：</p>
-<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-comment"># AOF文件比上次文件 增长超过多少百分比则触发重写</span><br>auto-aof-rewrite-percentage 100<br><span class="hljs-comment"># AOF文件体积最小多大以上才触发重写</span><br>auto-aof-rewrite-min-size 64mb <br></code></pre></td></tr></table></figure>
-<h2><span id="两种方式的比较">两种方式的比较</span></h2>
-<table>
-<thead>
-<tr>
-<th></th>
-<th><strong>RDB</strong></th>
-<th><strong>AOF</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>持久化方式</td>
-<td>定时对整个内存做快照</td>
-<td>记录每一次执行的命令</td>
-</tr>
-<tr>
-<td>数据完整性</td>
-<td>不完整，两次备份之间会丢失</td>
-<td>相对完整，取决于刷盘策略</td>
-</tr>
-<tr>
-<td>文件大小</td>
-<td>会有压缩，文件体积小</td>
-<td>记录命令，文件体积很大</td>
-</tr>
-<tr>
-<td>宕机恢复速度</td>
-<td>很快</td>
-<td>慢</td>
-</tr>
-<tr>
-<td>数据恢复优先级</td>
-<td>低，因为数据完整性不如AOF</td>
-<td>高，因为数据完整性更高</td>
-</tr>
-<tr>
-<td>系统资源占用</td>
-<td>高，大量CPU和内存消耗</td>
-<td>低，主要是磁盘IO资源但AOF重写时会占用大量CPU和内存资源</td>
-</tr>
-<tr>
-<td>使用场景</td>
-<td>可以容忍数分钟的数据丢失，追求更快的启动速度</td>
-<td>对数据安全性要求较高常见</td>
-</tr>
-</tbody>
-</table>
-<h1><span id="数据淘汰方案">数据淘汰方案</span></h1>
-<h2><span id="惰性删除">惰性删除</span></h2>
-<p>惰性删除：设置该key过期时间后，我们不去管它，当需要该key时，我们在检查其是否过期，如果过期，我们就删掉它，反之返回该key</p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">set</span> name zhangsan  <br>get name   //发现name过期了，直接删除key<br></code></pre></td></tr></table></figure>
-<p>优点 ：对CPU友好，只会在使用该key时才会进行过期检查，对于很多用不到的key不用浪费时间进行过期检查</p>
-<p>缺点 ：对内存不友好，如果一个key已经过期，但是一直没有使用，那么该key就会一直存在内存中，内存永远不会释放</p>
-<h2><span id="定期删除">定期删除</span></h2>
-<p>定期删除：每隔一段时间，我们就对一些key进行检查，删除里面过期的key(从一定数量的数据库中取出一定数量的随机key进行检查，并删除其中的过期key)。</p>
-<p><strong>定期清理有两种模式：</strong></p>
-<p>SLOW模式是定时任务，执行频率默认为10hz，每次不超过25ms，以通过修改配置文件redis.conf 的hz 选项来调整这个次数</p>
-<p>FAST模式执行频率不固定，但两次间隔不低于2ms，每次耗时不超过1ms</p>
-<p><strong>优点</strong>：可以通过限制删除操作执行的时长和频率来减少删除操作对 CPU 的影响。另外定期删除，也能有效释放过期键占用的内存。</p>
-<p><strong>缺点</strong>：难以确定删除操作执行的时长和频率。</p>
-<p><strong>Redis的过期删除策略：惰性删除 + 定期删除两种策略进行配合使用</strong></p>
-</div></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2025-05-18T03:11:31.000Z" title="5/18/2025, 11:11:31 AM">2025-05-18</time>发表</span><span class="level-item"><time dateTime="2025-05-18T03:44:11.011Z" title="5/18/2025, 11:44:11 AM">2025-05-18</time>更新</span><span class="level-item"><a class="link-muted" href="/categories/redis%E7%9A%84%E9%97%AE%E9%A2%98%E6%96%B9%E6%A1%88/">redis的问题方案</a></span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/posts/redis%E8%AF%BB%E5%86%99%E4%B8%80%E8%87%B4%E9%97%AE%E9%A2%98/">redis读写一致问题</a></p><div class="content"><h1><span id="redis读写一致问题">Redis读写一致问题</span></h1>
-<p><strong>条件:</strong></p>
-<p>数据库此时的数据为10,redis此时的数据也为10</p>
-<p><strong>业务流程:</strong></p>
-<p>操作数据库使得数据库的数据为20，删除redis里面的数据保证读写一致</p>
-<h2><span id="先删缓存再操作数据库">先删缓存，再操作数据库</span></h2>
-<p>出现读写不一致情况:</p>
-<img src="/posts/redis%E8%AF%BB%E5%86%99%E4%B8%80%E8%87%B4%E9%97%AE%E9%A2%98/image-20250518111417673.png" class title="image-20250518111417673">
-<table>
-<thead>
-<tr>
-<th>线程1(业务)</th>
-<th>线程2(并发线程)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>删除缓存</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>查询缓存，没有命中，查询数据库(数据库查到为10，下一步将10写入redis)</td>
-</tr>
-<tr>
-<td></td>
-<td>将10写入缓存</td>
-</tr>
-<tr>
-<td>更新数据库，将数据库中的数据改为20</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>最终情况</p>
-<table>
-<thead>
-<tr>
-<th>redis里面的数据</th>
-<th>数据库里面的数据</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>10</td>
-<td>20</td>
-</tr>
-</tbody>
-</table>
-<p>出现数据不一致情况</p>
-<h2><span id="先操作数据库再删除缓存">先操作数据库，再删除缓存</span></h2>
-<img src="/posts/redis%E8%AF%BB%E5%86%99%E4%B8%80%E8%87%B4%E9%97%AE%E9%A2%98/image-20250518111907366.png" class title="image-20250518111907366">
-<table>
-<thead>
-<tr>
-<th>线程1(并发线程)</th>
-<th>线程2(业务线程)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>查询缓存未命中，查询数据库(下一步:将缓存更新为10)</td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>更新数据库 v=20</td>
-</tr>
-<tr>
-<td></td>
-<td>删除缓存</td>
-</tr>
-<tr>
-<td>写入缓存数据10</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>最终情况:</p>
-<table>
-<thead>
-<tr>
-<th>redis数据</th>
-<th>数据库数据</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>10</td>
-<td>20</td>
-</tr>
-</tbody>
-</table>
-<h2><span id="两个方法选择原则">两个方法选择原则</span></h2>
-<table>
-<thead>
-<tr>
-<th>适用策略</th>
-<th>典型场景</th>
-<th>是否推荐使用延迟双删</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>先删缓存 → 后更新数据库</td>
-<td>高一致性业务（余额、库存）</td>
-<td>✅ 一定要延迟双删！</td>
-</tr>
-<tr>
-<td>先更新数据库 → 后删缓存</td>
-<td>低一致性业务（资料、文章内容）</td>
-<td>❌ 可以不用延迟双删</td>
-</tr>
-</tbody>
-</table>
-<h1><span id="解决方案双写一致性">解决方案:双写一致性</span></h1>
-<p>读操作没啥问题按照老流程</p>
-<img src="/posts/redis%E8%AF%BB%E5%86%99%E4%B8%80%E8%87%B4%E9%97%AE%E9%A2%98/image-20250518112326510.png" class title="image-20250518112326510">
-<h2><span id="延时双删">延时双删</span></h2>
-<img src="/posts/redis%E8%AF%BB%E5%86%99%E4%B8%80%E8%87%B4%E9%97%AE%E9%A2%98/image-20250518112428502.png" class title="image-20250518112428502">
-<table>
-<thead>
-<tr>
-<th>问题</th>
-<th>答案</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>先删缓存还是先改数据库？</td>
-<td><strong>先删缓存！</strong> 避免并发写入旧值</td>
-</tr>
-<tr>
-<td>为什么删两次？</td>
-<td>防止“改库之后，又有人写了旧值到缓存”</td>
-</tr>
-<tr>
-<td>为什么要延迟删？</td>
-<td>给并发线程一个“写入脏缓存”的机会，然后再清理掉它</td>
-</tr>
-</tbody>
-</table>
-<p>缺点:</p>
-<table>
-<thead>
-<tr>
-<th>问题点</th>
-<th>延迟双删解决得了么？</th>
-<th>推荐改进方式</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>并发窗口写入脏缓存</td>
-<td>❌ 只能删最后一个</td>
-<td>分布式锁 + 双删 / MQ</td>
-</tr>
-<tr>
-<td>延迟时间难控制</td>
-<td>❌ 不可预测</td>
-<td>MQ 或 Canal 机制更精准</td>
-</tr>
-<tr>
-<td>异步删除失败风险</td>
-<td>❌ 会丢失删除</td>
-<td>使用可靠任务队列 / Redis 持久化</td>
-</tr>
-<tr>
-<td>操作复杂、代码维护困难</td>
-<td>❌ 容易遗漏 key</td>
-<td>封装中间件、使用 AOP统一处理</td>
-</tr>
-</tbody>
-</table>
-<h2><span id="给他加锁">给他加锁</span></h2>
-<h3><span id="读写都加锁">读写都加锁</span></h3>
-<img src="/posts/redis%E8%AF%BB%E5%86%99%E4%B8%80%E8%87%B4%E9%97%AE%E9%A2%98/image-20250518113305286.png" class title="image-20250518113305286">
-<p>如图，程序运行串行化，性能低</p>
-<p><strong>引入共享锁和排他锁机制</strong></p>
-<p><strong>共享锁</strong>：读锁readLock，加锁之后，其他线程可以共享读操作</p>
-<p><strong>排他锁</strong>：独占锁writeLock也叫，加锁之后，阻塞其他线程读写操作</p>
-<img src="/posts/redis%E8%AF%BB%E5%86%99%E4%B8%80%E8%87%B4%E9%97%AE%E9%A2%98/image-20250518113420970.png" class title="image-20250518113420970">
-<p>代码Demo</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">import</span> org.redisson.api.RReadWriteLock;<br><span class="hljs-keyword">import</span> org.redisson.api.RedissonClient;<br><span class="hljs-keyword">import</span> org.redisson.api.RLock;<br><span class="hljs-keyword">import</span> java.util.concurrent.TimeUnit;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserService</span> &#123;<br><br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> RedissonClient redissonClient;<br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> RedisService redisService;     <span class="hljs-comment">// 你封装的 Redis 工具类</span><br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> UserRepository userRepository; <span class="hljs-comment">// 你操作数据库的类</span><br><br>    <span class="hljs-keyword">public</span> <span class="hljs-title function_">UserService</span><span class="hljs-params">(RedissonClient redissonClient, RedisService redisService, UserRepository userRepository)</span> &#123;<br>        <span class="hljs-built_in">this</span>.redissonClient = redissonClient;<br>        <span class="hljs-built_in">this</span>.redisService = redisService;<br>        <span class="hljs-built_in">this</span>.userRepository = userRepository;<br>    &#125;<br><br>    <span class="hljs-comment">// 读操作：加“读锁”</span><br>    <span class="hljs-keyword">public</span> User <span class="hljs-title function_">getUserById</span><span class="hljs-params">(Long userId)</span> &#123;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">key</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;user:&quot;</span> + userId;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">lockKey</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;lock:user:&quot;</span> + userId;<br><br>        <span class="hljs-type">RReadWriteLock</span> <span class="hljs-variable">rwLock</span> <span class="hljs-operator">=</span> redissonClient.getReadWriteLock(lockKey);<br>        <span class="hljs-type">RLock</span> <span class="hljs-variable">readLock</span> <span class="hljs-operator">=</span> rwLock.readLock();<br><br>        <span class="hljs-keyword">try</span> &#123;<br>            readLock.lock(<span class="hljs-number">5</span>, TimeUnit.SECONDS); <span class="hljs-comment">// 加读锁，防止同时写入</span><br>            <span class="hljs-type">User</span> <span class="hljs-variable">user</span> <span class="hljs-operator">=</span> redisService.get(key);  <span class="hljs-comment">// 先查缓存</span><br>            <span class="hljs-keyword">if</span> (user != <span class="hljs-literal">null</span>) &#123;<br>                <span class="hljs-keyword">return</span> user;<br>            &#125;<br><br>            <span class="hljs-comment">// 缓存未命中 → 查数据库并回写缓存</span><br>            user = userRepository.findById(userId);<br>            <span class="hljs-keyword">if</span> (user != <span class="hljs-literal">null</span>) &#123;<br>                redisService.set(key, user, <span class="hljs-number">10</span>, TimeUnit.MINUTES);<br>            &#125;<br><br>            <span class="hljs-keyword">return</span> user;<br><br>        &#125; <span class="hljs-keyword">finally</span> &#123;<br>            readLock.unlock(); <span class="hljs-comment">// 释放读锁</span><br>        &#125;<br>    &#125;<br><br>    <span class="hljs-comment">// 写操作：加“写锁”</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">updateUser</span><span class="hljs-params">(User user)</span> &#123;<br>        <span class="hljs-type">Long</span> <span class="hljs-variable">userId</span> <span class="hljs-operator">=</span> user.getId();<br>        <span class="hljs-type">String</span> <span class="hljs-variable">key</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;user:&quot;</span> + userId;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">lockKey</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;lock:user:&quot;</span> + userId;<br><br>        <span class="hljs-type">RReadWriteLock</span> <span class="hljs-variable">rwLock</span> <span class="hljs-operator">=</span> redissonClient.getReadWriteLock(lockKey);<br>        <span class="hljs-type">RLock</span> <span class="hljs-variable">writeLock</span> <span class="hljs-operator">=</span> rwLock.writeLock();<br><br>        <span class="hljs-keyword">try</span> &#123;<br>            writeLock.lock(<span class="hljs-number">10</span>, TimeUnit.SECONDS); <span class="hljs-comment">// 加写锁，防止并发读/写</span><br>            redisService.del(key);                <span class="hljs-comment">// 删除缓存（第一次）</span><br>            userRepository.save(user);            <span class="hljs-comment">// 更新数据库</span><br>            <span class="hljs-comment">// 第二次删除可延迟做（避免并发写入旧值）</span><br>            Thread.sleep(<span class="hljs-number">500</span>);                    <span class="hljs-comment">// 模拟延迟</span><br>            redisService.del(key);                <span class="hljs-comment">// 延迟删除（第二次）</span><br><br>        &#125; <span class="hljs-keyword">catch</span> (InterruptedException e) &#123;<br>            e.printStackTrace();<br>        &#125; <span class="hljs-keyword">finally</span> &#123;<br>            writeLock.unlock(); <span class="hljs-comment">// 释放写锁</span><br>        &#125;<br>    &#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">import</span> org.redisson.api.RReadWriteLock;<br><span class="hljs-keyword">import</span> org.redisson.api.RedissonClient;<br><span class="hljs-keyword">import</span> org.redisson.api.RLock;<br><span class="hljs-keyword">import</span> java.util.concurrent.TimeUnit;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserService</span> &#123;<br><br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> RedissonClient redissonClient;<br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> RedisService redisService;     <span class="hljs-comment">// 你封装的 Redis 工具类</span><br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> UserRepository userRepository; <span class="hljs-comment">// 你操作数据库的类</span><br><br>    <span class="hljs-keyword">public</span> <span class="hljs-title function_">UserService</span><span class="hljs-params">(RedissonClient redissonClient, RedisService redisService, UserRepository userRepository)</span> &#123;<br>        <span class="hljs-built_in">this</span>.redissonClient = redissonClient;<br>        <span class="hljs-built_in">this</span>.redisService = redisService;<br>        <span class="hljs-built_in">this</span>.userRepository = userRepository;<br>    &#125;<br><br>    <span class="hljs-comment">// 读操作：加“读锁”</span><br>    <span class="hljs-keyword">public</span> User <span class="hljs-title function_">getUserById</span><span class="hljs-params">(Long userId)</span> &#123;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">key</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;user:&quot;</span> + userId;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">lockKey</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;lock:user:&quot;</span> + userId;<br><br>        <span class="hljs-type">RReadWriteLock</span> <span class="hljs-variable">rwLock</span> <span class="hljs-operator">=</span> redissonClient.getReadWriteLock(lockKey);<br>        <span class="hljs-type">RLock</span> <span class="hljs-variable">readLock</span> <span class="hljs-operator">=</span> rwLock.readLock();<br><br>        <span class="hljs-keyword">try</span> &#123;<br>            readLock.lock(<span class="hljs-number">5</span>, TimeUnit.SECONDS); <span class="hljs-comment">// 加读锁，防止同时写入</span><br>            <span class="hljs-type">User</span> <span class="hljs-variable">user</span> <span class="hljs-operator">=</span> redisService.get(key);  <span class="hljs-comment">// 先查缓存</span><br>            <span class="hljs-keyword">if</span> (user != <span class="hljs-literal">null</span>) &#123;<br>                <span class="hljs-keyword">return</span> user;<br>            &#125;<br><br>            <span class="hljs-comment">// 缓存未命中 → 查数据库并回写缓存</span><br>            user = userRepository.findById(userId);<br>            <span class="hljs-keyword">if</span> (user != <span class="hljs-literal">null</span>) &#123;<br>                redisService.set(key, user, <span class="hljs-number">10</span>, TimeUnit.MINUTES);<br>            &#125;<br><br>            <span class="hljs-keyword">return</span> user;<br><br>        &#125; <span class="hljs-keyword">finally</span> &#123;<br>            readLock.unlock(); <span class="hljs-comment">// 释放读锁</span><br>        &#125;<br>    &#125;<br><br>    <span class="hljs-comment">// 写操作：加“写锁”</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">updateUser</span><span class="hljs-params">(User user)</span> &#123;<br>        <span class="hljs-type">Long</span> <span class="hljs-variable">userId</span> <span class="hljs-operator">=</span> user.getId();<br>        <span class="hljs-type">String</span> <span class="hljs-variable">key</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;user:&quot;</span> + userId;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">lockKey</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;lock:user:&quot;</span> + userId;<br><br>        <span class="hljs-type">RReadWriteLock</span> <span class="hljs-variable">rwLock</span> <span class="hljs-operator">=</span> redissonClient.getReadWriteLock(lockKey);<br>        <span class="hljs-type">RLock</span> <span class="hljs-variable">writeLock</span> <span class="hljs-operator">=</span> rwLock.writeLock();<br><br>        <span class="hljs-keyword">try</span> &#123;<br>            writeLock.lock(<span class="hljs-number">10</span>, TimeUnit.SECONDS); <span class="hljs-comment">// 加写锁，防止并发读/写</span><br>            redisService.del(key);                <span class="hljs-comment">// 删除缓存（第一次）</span><br>            userRepository.save(user);            <span class="hljs-comment">// 更新数据库</span><br>            <span class="hljs-comment">// 第二次删除可延迟做（避免并发写入旧值）</span><br>            Thread.sleep(<span class="hljs-number">500</span>);                    <span class="hljs-comment">// 模拟延迟</span><br>            redisService.del(key);                <span class="hljs-comment">// 延迟删除（第二次）</span><br><br>        &#125; <span class="hljs-keyword">catch</span> (InterruptedException e) &#123;<br>            e.printStackTrace();<br>        &#125; <span class="hljs-keyword">finally</span> &#123;<br>            writeLock.unlock(); <span class="hljs-comment">// 释放写锁</span><br>        &#125;<br>    &#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
-<h2><span id="中间件解决方案">中间件解决方案</span></h2>
-<p>异步通知保证数据的最终一致性</p>
-<img src="/posts/redis%E8%AF%BB%E5%86%99%E4%B8%80%E8%87%B4%E9%97%AE%E9%A2%98/image-20250518113738817.png" class title="image-20250518113738817">
-<img src="/posts/redis%E8%AF%BB%E5%86%99%E4%B8%80%E8%87%B4%E9%97%AE%E9%A2%98/image-20250518113751772.png" class title="image-20250518113751772">
-<p>canal是基于mysql的主从同步来实现的</p>
-<p>二进制日志（BINLOG）记录了所有的 DDL（数据定义语言）语句和 DML（数据操纵语言）语句，但不包括数据查询（SELECT、SHOW）语句。</p>
-</div></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2025-05-15T13:41:05.000Z" title="5/15/2025, 9:41:05 PM">2025-05-15</time>发表</span><span class="level-item"><time dateTime="2025-05-15T14:11:45.374Z" title="5/15/2025, 10:11:45 PM">2025-05-15</time>更新</span><span class="level-item"><a class="link-muted" href="/categories/redis%E7%9A%84%E5%BA%94%E7%94%A8/">redis的应用</a></span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/posts/%E4%BD%BF%E7%94%A8lua%E4%BC%98%E5%8C%96%E4%B8%80%E4%BA%BA%E4%B8%80%E5%8D%95%E9%97%AE%E9%A2%98/">使用lua优化一人一单问题</a></p><div class="content"><h1><span id="集群环境下的并发问题">集群环境下的并发问题</span></h1>
-<img src="/posts/%E4%BD%BF%E7%94%A8lua%E4%BC%98%E5%8C%96%E4%B8%80%E4%BA%BA%E4%B8%80%E5%8D%95%E9%97%AE%E9%A2%98/image-20250515215934565.png" class title="image-20250515215934565">
-<h2><span id="分布式锁-原理"><strong>分布式锁-原理</strong></span></h2>
-<p><strong>不去使用jvm内部的锁监视器，我们要在外部开一个锁监视器，让它监视所有的线程</strong></p>
-<img src="/posts/%E4%BD%BF%E7%94%A8lua%E4%BC%98%E5%8C%96%E4%B8%80%E4%BA%BA%E4%B8%80%E5%8D%95%E9%97%AE%E9%A2%98/image-20250515215945861.png" class title="image-20250515215945861">
-<h1><span id="lua解决">Lua解决！</span></h1>
-<p>解决这个问题主要是让一个用户不能同时创建两个订单(在缓存创建前)</p>
-<p>lua可以在保证原子性redis执行的原子性，所以咱可以用他解决一人一单引发的并发问题无需加锁</p>
-<h2><span id="lua代码逻辑">lua代码逻辑</span></h2>
-<figure class="highlight lua"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><code class="hljs lua"><span class="hljs-comment">-- 参数列表</span><br><span class="hljs-comment">-- 优惠卷id</span><br><span class="hljs-keyword">local</span> voucherId = ARGV[<span class="hljs-number">1</span>]<br><span class="hljs-comment">-- 用户id</span><br><span class="hljs-keyword">local</span> userId = ARGV[<span class="hljs-number">2</span>]<br><br><span class="hljs-comment">-- 数据key</span><br><span class="hljs-comment">-- 库存key</span><br><span class="hljs-keyword">local</span> stockKey = <span class="hljs-string">&#x27;seckill:stock:&#x27;</span> .. voucherId<br><span class="hljs-comment">-- 订单key</span><br><span class="hljs-keyword">local</span> orderKey = <span class="hljs-string">&#x27;seckill:order:&#x27;</span> .. voucherId<br><span class="hljs-built_in">print</span>(stockKey)<br><span class="hljs-built_in">print</span>(orderKey)<br><span class="hljs-comment">-- 脚本业务</span><br><span class="hljs-comment">-- 检查库存是否充足</span><br><span class="hljs-keyword">if</span>(<span class="hljs-built_in">tonumber</span>(redis.call(<span class="hljs-string">&#x27;get&#x27;</span>, stockKey)) &lt;= <span class="hljs-number">0</span>) <span class="hljs-keyword">then</span><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span><br><span class="hljs-keyword">end</span><br><br><span class="hljs-comment">-- 检查用户是否已下单</span><br><span class="hljs-keyword">if</span>(redis.call(<span class="hljs-string">&#x27;sismember&#x27;</span>, orderKey, userId) == <span class="hljs-number">1</span>) <span class="hljs-keyword">then</span><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">2</span><br><span class="hljs-keyword">end</span><br><br><span class="hljs-comment">-- 扣库存</span><br>redis.call(<span class="hljs-string">&#x27;incrby&#x27;</span>, stockKey, <span class="hljs-number">-1</span>)<br><span class="hljs-comment">-- 下单保存用户</span><br>redis.call(<span class="hljs-string">&#x27;sadd&#x27;</span>, orderKey, userId)<br><br><span class="hljs-keyword">return</span> <span class="hljs-number">0</span><br><br></code></pre></td></tr></table></figure>
-<h2><span id="java调用代码逻辑">java调用代码逻辑</span></h2>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> DefaultRedisScript&lt;Long&gt; SECKILL_SCRIPT;<br><br> <span class="hljs-keyword">static</span> &#123;<br>     SECKILL_SCRIPT = <span class="hljs-keyword">new</span> <span class="hljs-title class_">DefaultRedisScript</span>&lt;&gt;();<br>     SECKILL_SCRIPT.setLocation(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ClassPathResource</span>(<span class="hljs-string">&quot;seckill.lua&quot;</span>));<br>     SECKILL_SCRIPT.setResultType(Long.class);<br> &#125;<br> <span class="hljs-keyword">private</span> IVoucherOrderService proxy;<br> <span class="hljs-meta">@Override</span><br> <span class="hljs-meta">@Transactional</span><br> <span class="hljs-keyword">public</span> Result <span class="hljs-title function_">seckillVoucher</span><span class="hljs-params">(Long voucherId)</span> &#123;<br>     <span class="hljs-comment">//获取用户</span><br>     <span class="hljs-type">Long</span> <span class="hljs-variable">userId</span> <span class="hljs-operator">=</span> UserHolder.getUser().getId();<br>     System.out.println(<span class="hljs-string">&quot;userId = &quot;</span> + userId);<br>     System.out.println(<span class="hljs-string">&quot;voucherId = &quot;</span> + voucherId);<br>     <span class="hljs-comment">//执行lua脚本</span><br>     <span class="hljs-type">Long</span> <span class="hljs-variable">result</span> <span class="hljs-operator">=</span> stringRedisTemplate.execute(<br>             SECKILL_SCRIPT,<br>             Collections.emptyList(),<br>             voucherId.toString(),<br>             userId.toString()<br>             );<br>     <span class="hljs-comment">//判断结果是否为零</span><br>     <span class="hljs-keyword">assert</span> result != <span class="hljs-literal">null</span>;<br>     <span class="hljs-type">int</span> <span class="hljs-variable">r</span> <span class="hljs-operator">=</span> result.intValue();<br>     <span class="hljs-keyword">if</span>(r!=<span class="hljs-number">0</span>)&#123;<br>         <span class="hljs-keyword">return</span> <span class="hljs-keyword">switch</span> (r) &#123;<br>             <span class="hljs-keyword">case</span> <span class="hljs-number">1</span> -&gt; Result.fail(<span class="hljs-string">&quot;库存不足&quot;</span>);<br>             <span class="hljs-keyword">case</span> <span class="hljs-number">2</span> -&gt; Result.fail(<span class="hljs-string">&quot;不能重复下单&quot;</span>);<br>             <span class="hljs-keyword">default</span> -&gt; Result.fail(<span class="hljs-string">&quot;系统错误&quot;</span>);<br>         &#125;;<br>     &#125;<br>     <span class="hljs-type">long</span> <span class="hljs-variable">orderId</span> <span class="hljs-operator">=</span> redisIdWorker.nextId(<span class="hljs-string">&quot;order&quot;</span>);<br>     <span class="hljs-comment">// 保存阻塞队列</span><br>     <span class="hljs-type">VoucherOrder</span> <span class="hljs-variable">voucherOrder</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">VoucherOrder</span>();<br>     <span class="hljs-comment">//订单id</span><br>     voucherOrder.setId(orderId);<br>     <span class="hljs-comment">//用户id</span><br>     voucherOrder.setUserId(userId);<br>     <span class="hljs-comment">//代金券id</span><br>     voucherOrder.setVoucherId(voucherId);<br>     <span class="hljs-comment">//加入阻塞队列</span><br>     orderTasks.add(voucherOrder);<br>     proxy = (IVoucherOrderService) AopContext.currentProxy();<br>     <span class="hljs-comment">//不为0</span><br><br>     <span class="hljs-comment">//为0 有购买资格 把下单信息保存到阻塞队列</span><br><br>     <span class="hljs-comment">//返回订单id</span><br>     <span class="hljs-keyword">return</span> Result.ok(orderId);<br> &#125;<br></code></pre></td></tr></table></figure>
-</div></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2025-03-07T06:24:13.000Z" title="3/7/2025, 2:24:13 PM">2025-03-07</time>发表</span><span class="level-item"><time dateTime="2025-03-07T08:05:06.302Z" title="3/7/2025, 4:05:06 PM">2025-03-07</time>更新</span><span class="level-item"><a class="link-muted" href="/categories/redis%E7%9A%84%E5%BA%94%E7%94%A8/">redis的应用</a></span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/posts/redis%E8%A7%A3%E5%86%B3%E5%B8%B8%E8%A7%81%E7%9A%84%E7%A7%92%E6%9D%80%E9%97%AE%E9%A2%98/">redis解决常见的秒杀问题</a></p><div class="content"><h1>秒杀问题</h1></div><a class="article-more button is-small is-size-7" href="/posts/redis%E8%A7%A3%E5%86%B3%E5%B8%B8%E8%A7%81%E7%9A%84%E7%A7%92%E6%9D%80%E9%97%AE%E9%A2%98/#more">阅读更多</a></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2025-03-06T08:34:51.000Z" title="3/6/2025, 4:34:51 PM">2025-03-06</time>发表</span><span class="level-item"><time dateTime="2025-03-07T08:14:46.464Z" title="3/7/2025, 4:14:46 PM">2025-03-07</time>更新</span><span class="level-item"><a class="link-muted" href="/categories/redis%E6%95%99%E7%A8%8B/">redis教程</a></span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/posts/redis%E7%BC%93%E5%AD%98%E7%9A%84%E5%BA%94%E7%94%A8/">redis缓存的应用</a></p><div class="content"><h2>简单的缓存策略</h2></div><a class="article-more button is-small is-size-7" href="/posts/redis%E7%BC%93%E5%AD%98%E7%9A%84%E5%BA%94%E7%94%A8/#more">阅读更多</a></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2025-03-04T00:39:12.000Z" title="3/4/2025, 8:39:12 AM">2025-03-04</time>发表</span><span class="level-item"><time dateTime="2025-03-07T08:12:27.836Z" title="3/7/2025, 4:12:27 PM">2025-03-07</time>更新</span><span class="level-item"><a class="link-muted" href="/categories/redis%E7%AC%94%E8%AE%B0/">redis笔记</a></span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/posts/redis%E5%9F%BA%E7%A1%80%E7%BB%93%E6%9E%84/">redis基础结构</a></p><div class="content"><h2>Redis入门</h2>
-<p><strong>（NoSQL, Not Only SQL） 非关系型数据库</strong></p></div><a class="article-more button is-small is-size-7" href="/posts/redis%E5%9F%BA%E7%A1%80%E7%BB%93%E6%9E%84/#more">阅读更多</a></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2025-03-02T11:33:33.000Z" title="3/2/2025, 7:33:33 PM">2025-03-02</time>发表</span><span class="level-item"><time dateTime="2025-03-07T08:15:07.684Z" title="3/7/2025, 4:15:07 PM">2025-03-07</time>更新</span><span class="level-item"><a class="link-muted" href="/categories/Hexo%E6%95%99%E7%A8%8B/">Hexo教程</a></span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/posts/Hexo%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4%E5%A4%A7%E5%85%A8/">Hexo常用指令大全</a></p><div class="content"><p><strong>Hexo 常用命令速查表</strong></p></div><a class="article-more button is-small is-size-7" href="/posts/Hexo%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4%E5%A4%A7%E5%85%A8/#more">阅读更多</a></article></div></div><div class="column column-left is-4-tablet is-4-desktop is-3-widescreen  order-1"><div class="card widget" data-type="profile"><div class="card-content"><nav class="level"><div class="level-item has-text-centered flex-shrink-1"><div><figure class="image is-128x128 mx-auto mb-2"><img class="avatar is-rounded" src="/images/avatar.png" alt="Gary"></figure><p class="title is-size-4 is-block" style="line-height:inherit;">Gary</p><p class="is-size-6 is-block">保持一份热爱，奔赴下一场火海</p><p class="is-size-6 is-flex justify-content-center"><i class="fas fa-map-marker-alt mr-1"></i><span>China,JiangXi</span></p></div></div></nav><nav class="level is-mobile"><div class="level-item has-text-centered is-marginless"><div><p class="heading">文章</p><a href="/archives/"><p class="title">9</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">分类</p><a href="/categories/"><p class="title">6</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">标签</p><a href="/tags/"><p class="title">4</p></a></div></div></nav><div class="level is-mobile is-multiline"><a class="level-item button is-transparent is-marginless" target="_blank" rel="me noopener" title="GitHub" href="https://github.com/GaryByd"><i class="fab fa-github"></i></a></div></div></div><div class="card widget" data-type="categories"><div class="card-content"><div class="menu"><h3 class="menu-label">分类</h3><ul class="menu-list"><li><a class="level is-mobile" href="/categories/Hexo%E6%95%99%E7%A8%8B/"><span class="level-start"><span class="level-item">Hexo教程</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/categories/mysql%E6%95%99%E7%A8%8B/"><span class="level-start"><span class="level-item">mysql教程</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/categories/redis%E6%95%99%E7%A8%8B/"><span class="level-start"><span class="level-item">redis教程</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/categories/redis%E7%9A%84%E5%BA%94%E7%94%A8/"><span class="level-start"><span class="level-item">redis的应用</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/categories/redis%E7%9A%84%E9%97%AE%E9%A2%98%E6%96%B9%E6%A1%88/"><span class="level-start"><span class="level-item">redis的问题方案</span></span><span class="level-end"><span class="level-item tag">2</span></span></a></li><li><a class="level is-mobile" href="/categories/redis%E7%AC%94%E8%AE%B0/"><span class="level-start"><span class="level-item">redis笔记</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li></ul></div></div></div><div class="card widget" data-type="archives"><div class="card-content"><div class="menu"><h3 class="menu-label">归档</h3><ul class="menu-list"><li><a class="level is-mobile" href="/archives/2026/01/"><span class="level-start"><span class="level-item">一月 2026</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/archives/2025/08/"><span class="level-start"><span class="level-item">八月 2025</span></span><span class="level-end"><span class="level-item tag">1</span></span></a></li><li><a class="level is-mobile" href="/archives/2025/05/"><span class="level-start"><span class="level-item">五月 2025</span></span><span class="level-end"><span class="level-item tag">3</span></span></a></li><li><a class="level is-mobile" href="/archives/2025/03/"><span class="level-start"><span class="level-item">三月 2025</span></span><span class="level-end"><span class="level-item tag">4</span></span></a></li></ul></div></div></div><div class="column-right-shadow is-hidden-widescreen"></div></div><div class="column column-right is-4-tablet is-4-desktop is-3-widescreen is-hidden-touch is-hidden-desktop-only order-3"><div class="card widget" data-type="tags"><div class="card-content"><div class="menu"><h3 class="menu-label">标签</h3><div class="field is-grouped is-grouped-multiline"><div class="control"><a class="tags has-addons" href="/tags/Hexo/"><span class="tag">Hexo</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/mysql/"><span class="tag">mysql</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/tags/redis/"><span class="tag">redis</span><span class="tag">6</span></a></div><div class="control"><a class="tags has-addons" href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"><span class="tag">机器学习</span><span class="tag">1</span></a></div></div></div></div></div><!--!--><div class="card widget" data-type="recent-posts"><div class="card-content"><h3 class="menu-label">最新文章</h3><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-01-04T07:58:14.000Z">2026-01-04</time></p><p class="title"><a href="/posts/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">机器学习笔记</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2025-08-18T13:53:33.000Z">2025-08-18</time></p><p class="title"><a href="/posts/Mysql%E6%A0%B8%E5%BF%83%E6%A1%86%E6%9E%B6%E7%9F%A5%E8%AF%86/">Mysql核心框架</a></p><p class="categories"><a href="/categories/mysql%E6%95%99%E7%A8%8B/">mysql教程</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2025-05-18T05:01:07.000Z">2025-05-18</time></p><p class="title"><a href="/posts/redis%E6%8C%81%E4%B9%85%E5%8C%96/">redis持久化和数据淘汰方案</a></p><p class="categories"><a href="/categories/redis%E7%9A%84%E9%97%AE%E9%A2%98%E6%96%B9%E6%A1%88/">redis的问题方案</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2025-05-18T03:11:31.000Z">2025-05-18</time></p><p class="title"><a href="/posts/redis%E8%AF%BB%E5%86%99%E4%B8%80%E8%87%B4%E9%97%AE%E9%A2%98/">redis读写一致问题</a></p><p class="categories"><a href="/categories/redis%E7%9A%84%E9%97%AE%E9%A2%98%E6%96%B9%E6%A1%88/">redis的问题方案</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2025-05-15T13:41:05.000Z">2025-05-15</time></p><p class="title"><a href="/posts/%E4%BD%BF%E7%94%A8lua%E4%BC%98%E5%8C%96%E4%B8%80%E4%BA%BA%E4%B8%80%E5%8D%95%E9%97%AE%E9%A2%98/">使用lua优化一人一单问题</a></p><p class="categories"><a href="/categories/redis%E7%9A%84%E5%BA%94%E7%94%A8/">redis的应用</a></p></div></article></div></div><div class="card widget" data-type="links"><div class="card-content"><div class="menu"><h3 class="menu-label">链接</h3><ul class="menu-list"><li><a class="level is-mobile" href="https://github.com/GaryByd/Crawler_instances" target="_blank" rel="noopener"><span class="level-left"><span class="level-item">爬虫实例</span></span><span class="level-right"><span class="level-item tag">github.com</span></span></a></li><li><a class="level is-mobile" href="https://github.com/GaryByd/RSM_WeChat_Version" target="_blank" rel="noopener"><span class="level-left"><span class="level-item">RSM微信版</span></span><span class="level-right"><span class="level-item tag">github.com</span></span></a></li></ul></div></div></div></div></div></div></section><footer class="footer"><div class="container"><div class="level"><div class="level-start"><a class="footer-logo is-block mb-2" href="/"><img src="/images/logo.svg" alt="GaryHome" height="28"></a><p class="is-size-7"><span>&copy; 2026 Gary Byd</span>  Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &amp; <a href="https://github.com/ppoffice/hexo-theme-icarus" target="_blank" rel="noopener">Icarus</a></p><p class="is-size-7">© 2023-2025 GaryByd</p></div><div class="level-end"><div class="field has-addons"><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="CC协议" href="https://creativecommons.org/licenses/by/4.0/"><i class="fab fa-creative-commons"></i></a></p></div></div></div></div></footer><script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/min/moment-with-locales.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js" defer></script><script>moment.locale("zh-cn");</script><script>var IcarusThemeSettings = {
-            article: {
-                highlight: {
-                    clipboard: true,
-                    fold: 'unfolded'
-                }
-            }
-        };</script><script data-pjax src="/js/column.js"></script><a id="back-to-top" title="回到顶端" href="javascript:;"><i class="fas fa-chevron-up"></i></a><script data-pjax src="/js/back_to_top.js" defer></script><script data-pjax src="/js/main.js" defer></script><div class="searchbox"><div class="searchbox-container"><div class="searchbox-header"><div class="searchbox-input-container"><input class="searchbox-input" type="text" placeholder="想要查找什么..."></div><a class="searchbox-close" href="javascript:;">×</a></div><div class="searchbox-body"></div></div></div><script data-pjax src="/js/insight.js" defer></script><script data-pjax>document.addEventListener('DOMContentLoaded', function () {
-            loadInsight({"contentUrl":"/content.json"}, {"hint":"想要查找什么...","untitled":"(无标题)","posts":"文章","pages":"页面","categories":"分类","tags":"标签"});
-        });</script></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="css/star.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gary · 个人主页</title>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/theme.js"></script>
+<script defer src="js/profile.js"></script>
+</head>
+<body class="home">
+<header><a class="logo" href="index.html">Gary<span>.</span></a>
+<nav><a href="#about" aria-current="page">自我介绍</a><a href="notes/">笔记</a><a href="#projects">项目经历</a><a href="archives/">归档</a><a class="github" href="https://github.com/GaryLucky">GitHub ↗</a><button id="theme" aria-label="切换明暗主题"><svg class="icon moon" aria-hidden="true"><use href="css/icons.svg#moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="css/icons.svg#sun"/></svg></button></nav></header>
+<main>
+<section id="about" class="hero">
+<div class="intro">
+<p class="meta">GARY’S SPACE</p>
+<h1>你好，我是 <em>Gary</em><span aria-hidden="true">✦</span></h1>
+<p class="bio">我主要用 Java 和 Python 做后端开发，熟悉 Spring&nbsp;Boot 和 FastAPI。数据存储方面，我常用 MySQL 和 PostgreSQL，缓存则用 Redis。我也会用 Vue、JavaScript 和 TypeScript 写前端，借助 LangChain 和 LangGraph 开发 AI 应用。</p>
+<figure class="motto">
+<blockquote><span>读书是学习，使用也是学习，</span><span>而且是更重要的学习。</span></blockquote>
+<figcaption>—— 毛泽东<a href="https://www.shkjdw.gov.cn/c/2014-05-13/489640.shtml"><cite>《中国革命战争的战略问题》</cite></a></figcaption>
+</figure>
+<div class="contacts">
+<a href="mailto:luojiawei2026@163.com"><svg class="icon" aria-hidden="true"><use href="css/icons.svg#mail"/></svg>luojiawei2026@163.com</a>
+<button type="button" id="qq" aria-label="复制 QQ 号 2240774934">QQ 2240774934 <svg class="icon" aria-hidden="true"><use href="css/icons.svg#copy"/></svg></button>
+<span role="status" id="copy-status"></span>
+</div>
+</div>
+<div class="sky" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✦</i><i>✧</i></div>
+<div class="scenes" role="group" aria-label="切换背景风景">
+<button data-view="comet" aria-pressed="true">彗星</button>
+<button data-view="clouds" aria-pressed="false">云海</button>
+</div>
+</section>
+<div class="panorama">
+<section id="notes">
+<div class="section-title"><h2>最近笔记<small>NOTES</small></h2><a href="notes/">全部笔记 →</a></div>
+<ul></ul><p id="status" role="status">正在加载笔记…</p>
+</section>
+<section id="projects">
+<div class="section-title"><h2>项目经历<small>PROJECTS</small></h2><a href="https://github.com/GaryLucky">GitHub 置顶 ↗</a></div>
+<div class="project-grid"></div>
+<p id="project-status" role="status">正在加载项目…</p>
+</section>
+</div></main>
+<footer>© Gary Byd <a href="#top">回到顶部 ↑</a></footer>
+</body></html>
