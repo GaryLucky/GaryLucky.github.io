@@ -5,7 +5,7 @@ date: "2026-01-04"
 updated: "2026-01-06"
 categories: []
 tags: ["机器学习"]
-author: "Gary Byd"
+author: "Gary"
 license: "CC BY-NC 4.0"
 ---
 

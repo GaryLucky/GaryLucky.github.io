@@ -45,6 +45,31 @@ function excerpt(tokens, description) {
   return chars.length>90 ? chars.slice(0,89).join('')+'…' : chars.join('');
 }
 
+function searchContent(tokens, mainTitle, firstH1Index) {
+  const parts = [];
+  function walkInline(children) {
+    for (const child of children || []) {
+      if (child.type==='text' || child.type==='code_inline') parts.push(child.content);
+      else if (child.type==='softbreak' || child.type==='hardbreak') parts.push(' ');
+      else if (child.children?.length) walkInline(child.children);
+    }
+  }
+  for (const [i,token] of tokens.entries()) {
+    if (token.type==='inline') {
+      if (i===firstH1Index+1) {
+        const heading = token.children.map(t=>t.content).join('').trim();
+        if (heading===mainTitle) continue;
+      }
+      walkInline(token.children);
+    } else if (token.type==='fence' || token.type==='code_block') {
+      const lang = token.info?.trim().split(/\s+/)[0];
+      if (lang) parts.push(lang);
+      parts.push(token.content);
+    }
+  }
+  return parts.join(' ').replace(/\s+/g,' ').trim();
+}
+
 export function metadata(source, slug, fallback) {
   const raw = source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
   const header = raw.match(/^---[ \t]*\n((?:[\s\S]*?\n)?)---[ \t]*(?:\n|$)/);
@@ -57,14 +82,16 @@ export function metadata(source, slug, fallback) {
   const tokens = parser.parse(body,{});
   const h = tokens.findIndex(t => t.type==='heading_open' && t.tag==='h1');
   const title = h < 0 ? slug : tokens[h+1].children.map(t=>t.content).join('').trim() || slug;
+  const resolvedTitle = text(data.title === undefined ? title : data.title,'title');
   const categories = list(data.categories,'categories');
   return {
-    title:text(data.title === undefined ? title : data.title,'title'),
+    title:resolvedTitle,
     date:date(data.date === undefined ? fallback[0] : data.date,'date'),
     updated:date(data.updated === undefined ? fallback[1] : data.updated,'updated'),
     categories:categories.length ? categories : ['未分类'], tags:list(data.tags,'tags'),
     description:excerpt(tokens, data.description === undefined ? '' : text(data.description,'description')),
-    author:text(data.author === undefined ? 'Gary Byd' : data.author,'author'),
+    content:searchContent(tokens, resolvedTitle, h),
+    author:text(data.author === undefined ? 'Gary' : data.author,'author'),
     license:text(data.license === undefined ? 'CC BY-NC 4.0' : data.license,'license'),
     offset:front.length
   };

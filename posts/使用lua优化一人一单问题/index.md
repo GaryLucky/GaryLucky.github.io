@@ -5,7 +5,7 @@ date: "2025-05-15"
 updated: "2025-05-15"
 categories: ["redis的应用"]
 tags: ["redis"]
-author: "Gary Byd"
+author: "Gary"
 license: "CC BY-NC 4.0"
 ---
 

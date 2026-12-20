@@ -5,7 +5,7 @@ date: "2025-03-02"
 updated: "2025-03-07"
 categories: ["Hexo教程"]
 tags: ["Hexo"]
-author: "Gary Byd"
+author: "Gary"
 license: "CC BY-NC 4.0"
 ---
 

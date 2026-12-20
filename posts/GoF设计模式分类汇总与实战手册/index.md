@@ -5,7 +5,7 @@ date: "2026-12-20"
 updated: "2026-12-20"
 categories: ["设计模式"]
 tags: ["Java", "GoF", "UML"]
-author: "Gary Byd"
+author: "Gary"
 license: "CC BY-NC 4.0"
 ---
 

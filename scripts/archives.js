@@ -40,5 +40,5 @@ export function archivePage(path, posts, escape) {
 <h1>${title}<span>.</span></h1>
 <p>${posts.length} 篇文章　/　${categories.size} 个分类　/　${tags.size} 个标签</p>
 ${years.join('') || '暂无文章'}
-</main><footer>© Gary Byd <a href="#top">回到顶部 ↑</a></footer></body></html>`;
+</main><footer>© Gary <a href="#top">回到顶部 ↑</a></footer></body></html>`;
 }

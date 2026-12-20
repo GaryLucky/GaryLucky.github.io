@@ -48,6 +48,16 @@ test('摘要优先使用描述，否则提取正文，忽略图片、代码块�
   assert.equal(parse('# 标题\n\n![图](x.png)\n\n```js\ncode\n```\n\n这是**摘要**。').description,'这是摘要。');
   assert.equal(parse('好'.repeat(100)).description,'好'.repeat(89)+'…');
 });
+test('全文索引提取章节、正文、表格、代码与图片说明并排除资源地址',()=>{
+  const doc = parse('# 主标题\n\n## 二级章节\n\n正文包含 `SETNX` 指令与 ![架构示意图](assets/01_Singleton.jpg) 以及 [外链](https://example.com/secret-path)。\n\n| 模式 | 作用 |\n| --- | --- |\n| 责任链 | 解耦请求发送与处理 |\n\n```java\npublic class VisitorPattern {}\n```');
+  assert.match(doc.content,/二级章节/);
+  assert.match(doc.content,/SETNX/);
+  assert.match(doc.content,/架构示意图/);
+  assert.match(doc.content,/责任链/);
+  assert.match(doc.content,/VisitorPattern/);
+  assert.doesNotMatch(doc.content,/01_Singleton\.jpg/);
+  assert.doesNotMatch(doc.content,/secret-path/);
+});
 test('归档按发布日期统计，删掉最后一篇后移除对应月份',()=>{
   const posts=['2026-01-01','2025-12-30','2025-12-24','2025-01-02'].map(date=>({date}));
   const groups=archives(posts);

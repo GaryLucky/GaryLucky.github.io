@@ -5,7 +5,7 @@ date: "2025-08-18"
 updated: "2026-01-06"
 categories: ["mysql教程"]
 tags: ["mysql"]
-author: "Gary Byd"
+author: "Gary"
 license: "CC BY-NC 4.0"
 ---
 

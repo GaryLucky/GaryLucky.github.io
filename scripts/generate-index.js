@@ -1,6 +1,6 @@
 import { getPins } from './pins.js';
 import { archives, archivePage } from './archives.js';
-import { cpSync, lstatSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { build } from 'esbuild';
 import { collect } from './posts.js';
@@ -9,8 +9,8 @@ const posts = collect();
 const pins = await getPins();
 const template = readFileSync('article.html','utf8');
 const out = 'dist';
-rmSync(out,{recursive:true,force:true});
-mkdirSync(out);
+mkdirSync(out,{recursive:true});
+for (const name of readdirSync(out)) rmSync(out+'/'+name,{recursive:true,force:true});
 mkdirSync(out+'/notes');
 cpSync('notes.html',out+'/notes/index.html');
 writeFileSync(out+'/projects.json',JSON.stringify(pins,null,2));
@@ -27,7 +27,7 @@ await build({entryPoints:['js/profile.js','js/main.js','js/article.js','js/theme
 function escape(s) {
   return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 }
-for (const {path,url,...post} of posts) {
+for (const {path,url,content,...post} of posts) {
   const folder = out+'/'+decodeURIComponent(url);
   mkdirSync(folder,{recursive:true});
   cpSync('posts/'+path,out+'/posts/'+path);
@@ -39,5 +39,16 @@ for (const [path,items] of archives(posts)) {
   mkdirSync(out+'/'+path,{recursive:true});
   writeFileSync(out+'/'+path+'index.html',archivePage(path,items,escape));
 }
-writeFileSync(out+'/posts.json',JSON.stringify(posts.map(({path,offset,...item})=>item),null,2));
-console.log('已生成 '+posts.length+' 篇文章入口');
+const cards = posts.map(({path,offset,content,...item})=>item);
+writeFileSync(out+'/posts.json',JSON.stringify(cards,null,2));
+mkdirSync(out+'/notes/shards',{recursive:true});
+posts.forEach(({path,offset,...item},i)=>{
+  writeFileSync(`${out}/notes/shards/${i}.json`,JSON.stringify(item));
+});
+writeFileSync(out+'/notes/manifest.json',JSON.stringify({
+  total:cards.length,
+  categories:[...new Set(cards.flatMap(p=>p.categories))],
+  tags:[...new Set(cards.flatMap(p=>p.tags))],
+  initial:cards.slice(0,6)
+}));
+console.log('已生成 '+posts.length+' 篇文章入口与分片索引');

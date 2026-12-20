@@ -18,10 +18,31 @@
 <div class="toolbar">
 <div id="topics" aria-label="标签"></div>
 <div class="filters">
-<select aria-label="分类"><option value="">全部分类</option></select>
-<label><svg class="icon search" aria-hidden="true"><use href="../css/icons.svg#search"/></svg><input type="search" placeholder="搜索文章" aria-label="搜索文章"></label>
+<select id="category" aria-label="分类"><option value="">全部分类</option></select>
+<label><svg class="icon search" aria-hidden="true"><use href="../css/icons.svg#search"/></svg><input id="search" type="search" placeholder="搜索标题、正文、标签…" aria-label="搜索文章"></label>
 </div></div>
 <ul></ul><p id="status" role="status">正在加载文章…</p>
+<nav id="pagination" class="pagination" aria-label="分页导航" hidden>
+<div class="page-size">
+<span>每页</span>
+<div id="page-sizes" role="group" aria-label="每页显示数量">
+<button type="button" data-size="3" aria-pressed="false">3</button>
+<button type="button" data-size="6" aria-pressed="true">6</button>
+<button type="button" data-size="9" aria-pressed="false">9</button>
+</div>
+<span>篇</span>
+<small id="index-status" role="status" aria-live="polite"></small>
+</div>
+<div class="page-controls">
+<button type="button" id="prev-page" aria-label="上一页">← 上一页</button>
+<div id="page-numbers" class="page-numbers"></div>
+<button type="button" id="next-page" aria-label="下一页">下一页 →</button>
+</div>
+<form id="page-jump-form" class="page-jump">
+<label>跳至<input id="page-jump" type="number" min="1" step="1" inputmode="numeric" aria-label="跳转页码">页</label>
+<button type="submit">跳转</button>
+</form>
+</nav>
 </section></main>
-<footer>© Gary Byd <a href="#top">回到顶部 ↑</a></footer>
+<footer>© Gary <a href="#top">回到顶部 ↑</a></footer>
 </body></html>

@@ -5,7 +5,7 @@ date: "2025-03-04"
 updated: "2025-03-07"
 categories: ["redis笔记"]
 tags: ["redis"]
-author: "Gary Byd"
+author: "Gary"
 license: "CC BY-NC 4.0"
 ---
 
