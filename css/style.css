@@ -180,11 +180,9 @@ header nav [aria-current]::after{content:"";position:absolute;bottom:-8px;left:2
 .intro .meta::before{content:"";width:35px;height:3px;border-radius:4px;background:linear-gradient(90deg,#36cff5,#246be4)}
 .intro{width:46%}
 .bio{margin:0;font-size:clamp(15px,1.13vw,24px);line-height:1.85;text-wrap:pretty}
-.motto{margin:22px 0 24px;padding-left:16px;border-left:3px solid var(--accent)}
-.motto blockquote{margin:0;font:600 clamp(16px,1.24vw,26px)/1.7 "Songti SC","Noto Serif CJK SC",serif;text-wrap:balance}
-.motto figcaption{margin-top:4px;font-size:clamp(12px,.94vw,18px)}
-.motto cite{font-style:normal}
-.motto a:hover{text-decoration:underline}
+.bio + .bio{margin-top:.55em}
+.bio code{color:var(--accent);font-weight:600;white-space:nowrap}
+.motto{margin:22px 0 24px;padding-left:16px;border-left:3px solid var(--accent);font:600 clamp(16px,1.24vw,26px)/1.7 "Songti SC","Noto Serif CJK SC",serif}
 .contacts,.contacts a,.contacts button{display:flex;align-items:center;gap:8px}
 .contacts{flex-wrap:wrap;gap:8px 12px;position:relative;font-size:clamp(14px,1vw,20px);font-weight:550}
 .contacts :is(button,a){background:var(--glass);padding:8px 15px;border-radius:12px;border:1px solid var(--rim);box-shadow:0 4px 16px #235caa10;user-select:text}
@@ -237,7 +235,7 @@ body:not(.home)::before{
   .scenes button{padding:3px 12px;font-size:12px}
   .intro{position:relative;width:100%}
   .intro h1{font-size:clamp(34px,8vw,47px);margin:6px 0 18px}
-  .motto{margin:18px 0;padding-left:12px}
+  .motto{margin:18px 0;padding-left:12px;font-size:min(16px,4.8vw)}
   .bio{font-size:15px}
   .contacts{font-size:clamp(12px,3.15vw,15px);gap:7px}
   .contacts :is(a,button){padding:7px 8px;gap:5px}
@@ -261,7 +259,6 @@ body:not(.home)::before{
 
 [data-theme=dark] #notes [data-icon=ml] i{background:#21c5ff29;color:#93edff}
 [data-theme=dark] #notes [data-icon=redis] i{background:#8f96ff2b;color:#bbcaff}
-.motto blockquote span{display:inline-block}
 
 /* Notes pagination, priority loading placeholders & search highlight */
 #notes li mark{background:#398cf533;color:var(--accent);padding:0 4px;border-radius:5px;font-weight:600}
